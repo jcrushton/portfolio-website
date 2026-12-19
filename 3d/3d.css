@@ -1,0 +1,18 @@
+/* Extra styles for the 3D version. Everything else comes from ../css/style.css. */
+
+.scene-host { position: relative; overflow: hidden; isolation: isolate; }
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.scene canvas { display: block; width: 100%; height: 100%; }
+
+/* Once the 3D portrait is drawn, the flat one only holds its place in the layout.
+   Without WebGL (or if three.js fails to load) the page looks like the classic site. */
+.has-3d .hero .portrait img { visibility: hidden; }
+.has-3d .hero .portrait::before,
+.has-3d .hero .portrait::after { display: none; }
+
